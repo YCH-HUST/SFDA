@@ -1,0 +1,12 @@
+torch>=2.0.0
+torchvision
+nibabel
+scipy
+numpy
+scikit-image
+ruamel.yaml
+tqdm
+pandas
+SimpleITK
+matplotlib
+tensorboard

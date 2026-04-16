@@ -1,0 +1,62 @@
+# Experiment Specific
+experiment_name: 'UNet_brats_t2_to_flair_Adapt_CL'
+data_root: '/mnt/sda2/qzx_dataset/dataset/Brats_2018/LGG'
+save_root: '/home/slam/qzx/ProtoContra_SFDA/result/target_adapt_CL_brats'
+source_model_path: '/home/slam/qzx/ProtoContra_SFDA/result/target_adapt_PFA_brats/UNet_brats_t2_to_flair_Adapt_PFA/exp_0_time_2025-10-29 15:26:23/saved_models/best_model_step_35_dice_0.2674.pth'
+target_sites:
+- 'flair'
+resume_dir: ''
+continue_train: False
+total_epochs: 5
+random_seed: 999
+organ_list:
+- 'LGG'
+#- 'Spleen'
+#- 'R.Kidney'
+#- 'L.Kidney'
+#- 'Liver'
+
+# Dataloader Setting
+patient_level_dataloader: False
+img_size:
+- 256
+- 256
+batch_size: 16
+num_workers: 8
+
+# Model 
+arch: 'UNet'
+use_prototype: False
+update_prototype: False
+input_dim: 3
+feat_dim: 32
+output_dim: 64
+num_classes: 2
+num_prototypes: 1
+
+# Optim parameters
+lr: 0.00001
+
+# Pseudo Loss parameters
+use_pseudo: False
+drop_percent: 80
+
+# Constrastive learning parameters
+use_contra: True
+use_source_prototypes: False
+momentum_prototype: False
+num_queries: 64
+num_negatives: 256
+current_class_threshold: 0.3
+low_entropy_threshold: 20
+low_rank: 2
+high_rank: 5
+
+# display
+save_steps: 500
+eval_steps: 5
+display_steps: 40
+save_visuals: True
+
+# test
+test: False

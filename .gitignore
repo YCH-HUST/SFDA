@@ -1,0 +1,30 @@
+# Ignore dataset folder
+dataset/
+
+# Ignore virtual environments in all subdirectories
+.venv/
+**/.venv/
+
+# Environment files
+.env
+.env.*
+
+# Python compilation files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
+*.swp
+
+# Logs and checkpoints
+logs/
+checkpoints/
+result/
+results/
+*.pth
+*.pt
+*.ckpt

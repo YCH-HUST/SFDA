@@ -1,0 +1,9 @@
+torch>=1.7.1
+torchvision
+scipy
+numpy
+scikit-image
+SimpleITK
+nibabel
+tqdm
+tensorboard

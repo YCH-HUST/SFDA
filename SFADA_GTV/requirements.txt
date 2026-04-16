@@ -1,0 +1,12 @@
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.22.4
+tqdm
+tensorboardX
+Pillow
+SimpleITK
+h5py
+faiss-cpu
+scikit-image
+scipy
+monai

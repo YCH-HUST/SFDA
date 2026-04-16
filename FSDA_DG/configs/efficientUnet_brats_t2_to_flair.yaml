@@ -1,0 +1,47 @@
+model:
+  target: net_factory(net_type=mcnet2d_v1, in_chns=1, class_num=2)
+  params:
+    encoder_name: efficientnet-b2
+    encoder_weights: null
+    in_channels: 1
+    classes: 2
+    activation: null
+
+optimizer:
+  target: torch.optim.Adam
+  learning_rate: 0.00003
+  weight_decay: 3e-5
+  max_epoch: 10000
+#  max_iterations: 20000
+  max_iter: 20000
+  warmup_iter: -1
+  lr_scheduler: lambda
+
+saliency_balancing_fusion:
+  usage: true
+  grid_size: 3
+
+data:
+  target: main.DataModuleFromConfig
+  params:
+    batch_size: 16
+    num_workers: 8
+    train:
+      target: dataloaders.BratsDataset.get_training
+      params:
+        location_scale: true
+        modality:
+          - t2
+        tile_z_dim: 1
+    validation:
+      target: dataloaders.BratsDataset.get_validation
+      params:
+        modality:
+          - t2
+        tile_z_dim: 1
+    test:
+      target: dataloaders.BratsDataset.get_test_all
+      params:
+        modality:
+          - flair
+        tile_z_dim: 1
